@@ -11,7 +11,9 @@ Host Bastion
 {{ end }}
 
 Host *.arc-ts.umich.edu
+{{ if ne .chezmoi.hostname "M-10R49F4" }}
   ProxyJump Bastion
+{{ end }}
   PasswordAuthentication Yes
   PubkeyAuthentication No
 {{ if ne .chezmoi.os "windows" }}
